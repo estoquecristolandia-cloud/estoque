@@ -111,7 +111,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
   movements,
   inventoryAudits = [],
   userRole = "admin",
-  userName = "Marconi Castro (Gestor do Estoque)",
+  userName = "Carlos Domingos (Gestor do Estoque)",
   currentUserEmail = "",
   activeDepartment = "alimentacao",
   initialEmailMode = null,
@@ -340,7 +340,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
       let body = isDml
         ? `A/C: Pastor Humberto e Missª. Débora (Coordenação Geral)\n`
         : `A/C: Pastor Humberto, Missª. Débora (Coordenação) e Chefe Marcus Vinicius\n`;
-      body += `Cc: Marconi Castro (Almoxarifado / Estoque ${isDml ? "DML" : ""})\n`;
+      body += `Cc: Carlos Domingos (Almoxarifado / Estoque ${isDml ? "DML" : ""})\n`;
       body += `Data da Emissão: ${today}\n`;
       body += `Painel Online Oficial: ${APP_URL}\n\n`;
 
@@ -445,7 +445,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
       body += `Permanecemos à inteira disposição para qualquer acompanhamento técnico ou conferência física no almoxarifado.\n\n`;
       body += `Fraternalmente,\n\n`;
-      body += `Marconi Castro\n`;
+      body += `Carlos Domingos\n`;
       body += `Almoxarifado e Controle de Estoque\n`;
       body += `Missão Cristolândia — LEM/BA\n`;
       body += `Junta de Missões Nacionais — CBB\n`;
@@ -723,7 +723,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
           <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
             <div>Fraternalmente,</div>
-            <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Marconi Castro</div>
+            <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Carlos Domingos</div>
             <div>Almoxarifado e Controle de Estoque &bull; Missão Cristolândia LEM/BA</div>
             <div style="font-size: 11px; color: #94a3b8;">Junta de Missões Nacionais — CBB</div>
           </div>
@@ -744,7 +744,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
       let body = isDml
         ? `A/C: Pastor Humberto e Missª. Débora (Coordenação Geral)\n`
         : `A/C: Pastor Humberto, Missª. Débora (Coordenação) e Chefe Marcus Vinicius\n`;
-      body += `Cc: Marconi Castro (Almoxarifado / Estoque ${isDml ? "DML" : ""})\n`;
+      body += `Cc: Carlos Domingos (Almoxarifado / Estoque ${isDml ? "DML" : ""})\n`;
       body += `Data da Emissão: ${today}\n`;
       body += `Horizonte de Planejamento: ${periodDays} dias (${forecast.baseDateFormatted} a ${forecast.endDateFormatted})\n`;
       body += `Painel Online Oficial: ${APP_URL}\n\n`;
@@ -858,7 +858,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
       body += `Permanecemos à inteira disposição para qualquer acompanhamento técnico ou conferência física.\n\n`;
       body += `Fraternalmente,\n\n`;
-      body += `Marconi Castro\n`;
+      body += `Carlos Domingos\n`;
       body += `Almoxarifado e Controle de Estoque\n`;
       body += `Missão Cristolândia — LEM/BA\n`;
       body += `Junta de Missões Nacionais — CBB\n`;
@@ -1104,7 +1104,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
           <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
             <div>Fraternalmente,</div>
-            <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Marconi Castro</div>
+            <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Carlos Domingos</div>
             <div>Almoxarifado e Controle de Estoque &bull; Missão Cristolândia LEM/BA</div>
             <div style="font-size: 11px; color: #94a3b8;">Junta de Missões Nacionais — CBB</div>
           </div>
@@ -1121,7 +1121,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
     // 1. Plain Text Version (Direct, Executive, Clear)
     let body = `A/C: Pastor Humberto, Missª. Débora (Coordenação) e Chefe Marcus Vinicius\n`;
-    body += `Cc: Marconi Castro (Almoxarifado / Estoque)\n`;
+    body += `Cc: Carlos Domingos (Almoxarifado / Estoque)\n`;
     body += `Data da Emissão: ${today}\n`;
     body += `Horizonte de Planejamento: ${periodDays} dias (${forecast.baseDateFormatted} a ${forecast.endDateFormatted})\n`;
     body += `Compra Recomendada Para: ${forecast.nextPurchaseDateFormatted}\n`;
@@ -1230,7 +1230,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
     body += `Permanecemos à disposição para quaisquer dúvidas ou ajustes operacionais.\n\n`;
     body += `Fraternalmente,\n\n`;
-    body += `Marconi Castro\n`;
+    body += `Carlos Domingos\n`;
     body += `Almoxarifado e Controle de Estoque\n`;
     body += `Missão Cristolândia — LEM/BA\n`;
     body += `Junta de Missões Nacionais — CBB\n`;
@@ -1388,7 +1388,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
 
         <div style="margin-top: 24px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
           <div>Fraternalmente,</div>
-          <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Marconi Castro</div>
+          <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Carlos Domingos</div>
           <div>Almoxarifado e Controle de Estoque &bull; Missão Cristolândia LEM/BA</div>
           <div style="font-size: 11px; color: #94a3b8;">Junta de Missões Nacionais — CBB</div>
         </div>
@@ -1568,7 +1568,7 @@ export const PurchaseForecastReport: React.FC<PurchaseForecastReportProps> = ({
     }
 
     msg += `📊 *Resumo Geral:* ${forecast.totalProducts} produtos analisados | ${forecast.itemsNeedingPurchaseCount} para compra | ${forecast.normalCount} com estoque seguro\n`;
-    msg += `👤 *Responsável:* Marconi Castro — Almoxarifado Cristolândia`;
+    msg += `👤 *Responsável:* Carlos Domingos — Almoxarifado Cristolândia`;
 
     navigator.clipboard.writeText(msg);
     setCopiedWhatsApp(true);

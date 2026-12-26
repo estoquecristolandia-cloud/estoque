@@ -250,7 +250,7 @@ export const ProductManager: React.FC<ProductManagerProps> = ({
         setTimeout(() => setScanNotification(null), 6000);
       } else {
         setScanNotification(
-          `Código ${code} lido, porém o produto não foi encontrado. Apenas o gestor Marconi Castro pode cadastrar novos itens.`,
+          `Código ${code} lido, porém o produto não foi encontrado. Apenas o gestor Carlos Domingos pode cadastrar novos itens.`,
         );
         setTimeout(() => setScanNotification(null), 6000);
       }

@@ -10,11 +10,9 @@ import { Product, StockMovement, DailyKit, Missionary, DailyMealRecord, Inventor
 export const INITIAL_MISSIONARIES: Missionary[] = [
   // Casa Missionária Masculina
   { id: 'm-masc-1', name: 'Missionário Manuel', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
-  { id: 'm-masc-2', name: 'Missionário Santos', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
   { id: 'm-masc-3', name: 'Missionário Renê', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
   { id: 'm-masc-4', name: 'Missionário Breno', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
   { id: 'm-masc-5', name: 'Missionário Diego', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
-  { id: 'm-masc-6', name: 'Missionário Tiago', role: 'Missionário - Casa Masculina', sector: 'Casa Missionária Masculina' },
   
   // Casa Missionária Feminina
   { id: 'm-fem-1', name: 'Psicóloga Sueli', role: 'Psicóloga & Responsável - Casa Feminina', sector: 'Casa Missionária Feminina' },
@@ -23,9 +21,7 @@ export const INITIAL_MISSIONARIES: Missionary[] = [
   
   // Administração
   { id: 'm-adm-1', name: 'Tainã (Administração)', role: 'Administração / Gestão', sector: 'Administração' },
-  { id: 'm-adm-2', name: 'Lana (Administração)', role: 'Administração / Gestão', sector: 'Administração' },
-  { id: 'm-adm-3', name: 'Joabe (Administração)', role: 'Administração / Gestão', sector: 'Administração' },
-  { id: 'm-adm-4', name: 'Marconi Castro (Gestor do Estoque)', role: 'Gestor do Estoque', sector: 'Administração' },
+  { id: 'm-adm-4', name: 'Carlos Domingos (Gestor do Estoque)', role: 'Gestor do Estoque', sector: 'Administração' },
   { id: 'm-adm-5', name: 'Fabíola (Administração)', role: 'Administração / Gestão', sector: 'Administração' },
   { id: 'm-adm-6', name: 'Isaías (Administração)', role: 'Administração / Gestão', sector: 'Administração' },
   
@@ -34,10 +30,9 @@ export const INITIAL_MISSIONARIES: Missionary[] = [
   { id: 'm-coord-2', name: 'Missª. Débora (Coordenadora Cristolândia)', role: 'Coordenadora Cristolândia', sector: 'Casa da Coordenação (Huberto & Débora)' },
 
   // Casas dos Casais e Missionários (Recebem Cesta Básica)
-  { id: 'm-casal-1', name: 'Casal Lana & Joabe', role: 'Casal Missionário (Cesta Básica)', sector: 'Casa Lana & Joabe (Cesta Básica)' },
   { id: 'm-casal-2', name: 'Casal Marcos & Fabíola', role: 'Casal Missionário (Cesta Básica)', sector: 'Casa Marcos & Fabíola (Cesta Básica)' },
   { id: 'm-casal-3', name: 'Missionária Tainã', role: 'Missionária (Cesta Básica)', sector: 'Casa Tainã (Cesta Básica)' },
-  { id: 'm-casal-4', name: 'Pr. Jeferson & Esposa', role: 'Pastor & Esposa (Cesta Básica)', sector: 'Casa Pr. Jeferson & Esposa (Cesta Básica)' },
+  { id: 'm-casal-4', name: 'Missionário Jônatas', role: 'Missionário (Cesta Básica)', sector: 'Casa Pr. Jeferson & Esposa (Cesta Básica)' },
   { id: 'm-casal-5', name: 'Missionário Cristiano', role: 'Missionário (Cesta Básica)', sector: 'Casa Cristiano (Cesta Básica)' },
 
   // Turnos da Cozinha
@@ -5121,7 +5116,7 @@ export const DEFAULT_DAILY_KIT: DailyKit = {
   name: 'Kit Diário Padrão da Cozinha',
   sector: 'Cozinha',
   defaultRetriever: 'Equipe 1 (Equipe Cozinha)',
-  defaultDeliverer: 'Marconi Castro (Gestor do Estoque)',
+  defaultDeliverer: 'Carlos Domingos (Gestor do Estoque)',
   items: [
     { productId: 'prod-arroz', productName: 'Arroz Branco', quantity: 15, unit: 'kg' },
     { productId: 'prod-feijao', productName: 'Feijão Carioca', quantity: 8, unit: 'kg' },

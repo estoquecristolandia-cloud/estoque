@@ -1011,7 +1011,7 @@ export function executeDeterministicStockQuery(
     detailedAnalysis += `\n`;
 
     if (daysWithoutLaunches.length > 0) {
-      detailedAnalysis += `#### 💡 Recomendação para o Gestor do Estoque (Marconi Castro):\n`;
+      detailedAnalysis += `#### 💡 Recomendação para o Gestor do Estoque (Carlos Domingos):\n`;
       detailedAnalysis += `1. **Conferência Física:** Verificar com a equipe de Cozinha (Chefe Marcos) se houve consumo físico de **${prodTitle}** nos dias sem registro (${daysWithoutLaunches.map((d) => formatDateBR(d.date)).join(', ')}).\n`;
       detailedAnalysis += `2. **Regularização:** Se o produto foi consumido, utilize o botão de **"Adicionar Saída no dia"** na Linha do Tempo de Movimentações para registrar a saída retroativa com a data exata e manter o estoque real alinhado ao sistema.\n`;
     }

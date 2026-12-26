@@ -4,6 +4,8 @@ import { UserRole, MASTER_ADMIN_EMAIL } from '../firebase';
 import {
   executeInventoryAdjustmentTransaction,
   saveInventorySessionToFirestore,
+  saveProductToFirestore,
+  deleteProductFromFirestore,
 } from '../services/firestoreService';
 import {
   ClipboardCheck,
@@ -53,6 +55,43 @@ function round2(val: number): number {
   return Math.round(val * 100) / 100;
 }
 
+const TRANSITION_SESSION_ID = 'marco-zero-transicao-20261226';
+const TRANSITION_DATE = '2026-12-26';
+
+const TRANSITION_COUNTS_20261226: Array<{
+  id: string;
+  name: string;
+  unit: string;
+  qty: number;
+  note?: string;
+}> = [
+  { id: 'prod-acucar', name: 'Açúcar Cristal', unit: 'kg', qty: 117 },
+  { id: 'prod-alho', name: 'Alho (Pacote c/ 10 cabeças)', unit: 'pacote', qty: 4, note: 'Pacotes atuais com 8 cabeças' },
+  { id: 'prod-arroz', name: 'Arroz Branco', unit: 'kg', qty: 390, note: '115 + 275 kg' },
+  { id: 'prod-cafe', name: 'Café Torrado e Moído (250g)', unit: 'pacote', qty: 18 },
+  { id: 'prod-farinha', name: 'Farinha de Trigo / Mandioca', unit: 'kg', qty: 96, note: '28 + 68 kg' },
+  { id: 'prod-feijao', name: 'Feijão Carioca', unit: 'kg', qty: 254, note: '150 + 45 + 59 kg' },
+  { id: 'prod-flocao', name: 'Flocão de Milho (Cuscuz 400g)', unit: 'pacote', qty: 111 },
+  { id: 'prod-leite', name: 'Leite Integral', unit: 'litro', qty: 43 },
+  { id: 'prod-macarrao', name: 'Macarrão Espaguete', unit: 'pacote', qty: 119 },
+  { id: 'prod-oleo', name: 'Óleo de Soja (900ml)', unit: 'litro', qty: 17, note: '17 garrafas de 900ml' },
+  { id: 'prod-sal', name: 'Sal Refinado', unit: 'kg', qty: 22 },
+  { id: 'prod-suco', name: 'Suco em Pó (250g)', unit: 'pacote', qty: 64 },
+];
+
+const TRANSITION_NEW_EGGS = {
+  id: 'prod-ovos',
+  name: 'Ovos',
+  unit: 'unidade' as const,
+  qty: 588,
+  note: '18 cartelas de 30 (540) + 4 cartelas de 12 (48)',
+};
+
+const TRANSITION_REMOVE_PRODUCTS = [
+  { id: 'prod-manteiga', name: 'Manteiga / Margarina (Balde 14,5kg)' },
+  { id: 'prod-milho-pipoca', name: 'Milho para Pipoca (500g)' },
+];
+
 export const PhysicalInventoryModal: React.FC<PhysicalInventoryModalProps> = ({
   isOpen,
   onClose,
@@ -91,6 +130,129 @@ export const PhysicalInventoryModal: React.FC<PhysicalInventoryModalProps> = ({
   const [showMarcoZeroModal, setShowMarcoZeroModal] = useState(false);
   const [marcoZeroNotes, setMarcoZeroNotes] = useState('');
   const [isSavingMarcoZero, setIsSavingMarcoZero] = useState(false);
+
+  // Transition 26/12/2026 Confirmation Modal
+  const [showTransitionModal, setShowTransitionModal] = useState(false);
+  const [isApplyingTransition, setIsApplyingTransition] = useState(false);
+  const [transitionError, setTransitionError] = useState<string | null>(null);
+  const [removeManteiga, setRemoveManteiga] = useState(true);
+  const [removeMilhoPipoca, setRemoveMilhoPipoca] = useState(true);
+
+  const transitionAlreadyApplied = useMemo(
+    () => inventorySessions.some((s) => s.id === TRANSITION_SESSION_ID),
+    [inventorySessions]
+  );
+
+  const handleApplyTransition20261226 = async () => {
+    if (!isAdmin || isDml || isApplyingTransition) return;
+    setIsApplyingTransition(true);
+    setTransitionError(null);
+
+    try {
+      const nowTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const responsible = currentUserName || 'Carlos Domingos (Gestor do Estoque)';
+      let adjustedCount = 0;
+
+      // 1. Cadastrar Ovos (se ainda não existir) e ajustar para 588 unidades
+      const existingEggs = products.find((p) => p.id === TRANSITION_NEW_EGGS.id);
+      if (!existingEggs) {
+        await saveProductToFirestore({
+          id: TRANSITION_NEW_EGGS.id,
+          name: TRANSITION_NEW_EGGS.name,
+          category: 'Proteínas e Carnes',
+          unit: TRANSITION_NEW_EGGS.unit,
+          department: 'alimentacao',
+          currentStock: 0,
+          minStock: 120,
+          idealStock: 600,
+          dailyAvgConsumption: 30,
+          alertDays: 3,
+          usageFrequency: 'Diário',
+          location: 'Dispensa Cozinha',
+          lastUpdated: new Date().toISOString(),
+        });
+      }
+
+      if (!existingEggs || round2(existingEggs.currentStock) !== TRANSITION_NEW_EGGS.qty) {
+        await executeInventoryAdjustmentTransaction(
+          TRANSITION_NEW_EGGS.id,
+          TRANSITION_NEW_EGGS.qty,
+          `Marco de Transição (26/12/2026) — ${TRANSITION_NEW_EGGS.note}`,
+          responsible,
+          TRANSITION_DATE,
+          nowTime,
+          currentUserUid,
+          currentUserEmail,
+          existingEggs ? existingEggs.currentStock : 0,
+          `transicao-20261226-${TRANSITION_NEW_EGGS.id}`
+        );
+        adjustedCount++;
+      }
+
+      // 2. Ajustar os 12 produtos oficiais contados
+      for (const item of TRANSITION_COUNTS_20261226) {
+        const prod = products.find((p) => p.id === item.id);
+        if (!prod) continue;
+        if (round2(prod.currentStock) === round2(item.qty)) continue;
+
+        const reason = item.note
+          ? `Contagem física — Transição de Gestão (26/12/2026). ${item.note}`
+          : 'Contagem física — Transição de Gestão (26/12/2026)';
+
+        await executeInventoryAdjustmentTransaction(
+          item.id,
+          item.qty,
+          reason,
+          responsible,
+          TRANSITION_DATE,
+          nowTime,
+          currentUserUid,
+          currentUserEmail,
+          prod.currentStock,
+          `transicao-20261226-${item.id}`
+        );
+        adjustedCount++;
+      }
+
+      // 3. Remover apenas do catálogo ativo os itens marcados (preserva histórico e Marco Zero 21/08/2026)
+      const removedNames: string[] = [];
+      if (removeManteiga && products.some((p) => p.id === 'prod-manteiga')) {
+        await deleteProductFromFirestore('prod-manteiga');
+        removedNames.push('Manteiga / Margarina (Balde 14,5kg)');
+      }
+      if (removeMilhoPipoca && products.some((p) => p.id === 'prod-milho-pipoca')) {
+        await deleteProductFromFirestore('prod-milho-pipoca');
+        removedNames.push('Milho para Pipoca (500g)');
+      }
+
+      // 4. Registrar nova sessão de Marco Zero de Transição (sem alterar 21/08/2026)
+      const activeTotalAfter = TRANSITION_COUNTS_20261226.length + 1;
+      await saveInventorySessionToFirestore({
+        id: TRANSITION_SESSION_ID,
+        date: TRANSITION_DATE,
+        time: nowTime,
+        responsible,
+        totalProducts: activeTotalAfter,
+        checkedCount: activeTotalAfter,
+        divergentCount: adjustedCount,
+        adjustedCount,
+        notes:
+          `Marco Zero de Transição de Gestão (26/12/2026) — Responsável: ${responsible}. ` +
+          `12 itens oficiais conferidos + novo item Ovos (588 unidades: 18x30 + 4x12). ` +
+          (removedNames.length > 0 ? `Removidos do catálogo ativo: ${removedNames.join(', ')}. ` : '') +
+          `Marco Zero histórico de 21/08/2026 preservado integralmente.`,
+        userEmail: currentUserEmail,
+      });
+
+      setShowTransitionModal(false);
+      onNotify?.('Contagem de Transição (26/12/2026) aplicada com sucesso no Firestore!', 'success');
+    } catch (err: any) {
+      console.error('Erro ao aplicar contagem de transição:', err);
+      setTransitionError(err?.message || 'Erro ao gravar a contagem de transição no Firestore.');
+    } finally {
+      setIsApplyingTransition(false);
+    }
+  };
 
   // Derive categories
   const categories = useMemo(() => {
@@ -408,6 +570,39 @@ export const PhysicalInventoryModal: React.FC<PhysicalInventoryModalProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
           {activeTab === 'count' ? (
             <>
+              {/* Compact Management Transition Banner (Alimentação Admin Only) */}
+              {isAdmin && !isDml && (
+                transitionAlreadyApplied ? (
+                  <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <span>
+                      <strong>Marco Zero de Transição (26/12/2026) já registrado</strong> — Ovos cadastrado (588 un.) e estoque atualizado preservando o Marco Zero histórico de 21/08/2026.
+                    </span>
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs text-slate-800 dark:text-slate-200 space-y-0.5">
+                      <p className="font-black text-amber-800 dark:text-amber-300">
+                        Contagem de Transição pronta para confirmação (26/12/2026 — Carlos Domingos)
+                      </p>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                        Atualiza os 12 itens contados, cadastra <strong>Ovos (588 unidades)</strong> e permite remover Manteiga e Milho para Pipoca do catálogo ativo (sem alterar o histórico de 21/08/2026).
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTransitionError(null);
+                        setShowTransitionModal(true);
+                      }}
+                      className="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors cursor-pointer shrink-0"
+                    >
+                      Revisar e Aplicar Contagem
+                    </button>
+                  </div>
+                )
+              )}
+
               {/* Filters & Action Header */}
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 bg-white dark:bg-slate-900">
                 <div className="flex items-center gap-2 flex-1 w-full md:w-auto">
@@ -1003,6 +1198,147 @@ export const PhysicalInventoryModal: React.FC<PhysicalInventoryModalProps> = ({
                   <>
                     <Award className="w-4 h-4" />
                     <span>Concluir e Registrar Marco Zero</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirmation Modal — Contagem de Transição 26/12/2026 */}
+      {showTransitionModal && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-4 sm:p-5 bg-slate-900 text-white border-b border-slate-800 flex items-center justify-between shrink-0">
+              <div>
+                <h3 className="text-base font-black">Confirmar Marco Zero de Transição — 26/12/2026</h3>
+                <p className="text-xs text-slate-400">Responsável: {currentUserName || 'Carlos Domingos (Gestor do Estoque)'}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => !isApplyingTransition && setShowTransitionModal(false)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+              {transitionError && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{transitionError}</span>
+                </div>
+              )}
+
+              <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-800 dark:text-blue-200">
+                O <strong>Marco Zero histórico de 21/08/2026</strong> e todas as movimentações passadas permanecerão <strong>intactos</strong>. Esta operação cria uma nova sessão de transição com auditoria completa.
+              </div>
+
+              <div>
+                <h4 className="font-black text-slate-900 dark:text-white mb-2">
+                  Novo produto a cadastrar e ajustar (+1):
+                </h4>
+                <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="font-bold text-slate-900 dark:text-white">{TRANSITION_NEW_EGGS.name}</span>
+                    <span className="block text-[11px] text-slate-500 dark:text-slate-400">{TRANSITION_NEW_EGGS.note}</span>
+                  </div>
+                  <span className="font-black text-emerald-700 dark:text-emerald-300">{TRANSITION_NEW_EGGS.qty} unidades</span>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-black text-slate-900 dark:text-white mb-2">
+                  12 produtos oficiais que serão atualizados:
+                </h4>
+                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-200 dark:divide-slate-800">
+                  {TRANSITION_COUNTS_20261226.map((item) => {
+                    const current = products.find((p) => p.id === item.id);
+                    return (
+                      <div key={item.id} className="px-3 py-2 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+                        <div>
+                          <span className="font-semibold text-slate-900 dark:text-white">{item.name}</span>
+                          {item.note && (
+                            <span className="block text-[10px] text-slate-500 dark:text-slate-400">{item.note}</span>
+                          )}
+                        </div>
+                        <div className="text-right shrink-0">
+                          {current && (
+                            <span className="text-[10px] text-slate-400 mr-2">
+                              Atual: {current.currentStock} →
+                            </span>
+                          )}
+                          <span className="font-black text-slate-900 dark:text-white">
+                            {item.qty} {item.unit}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-black text-slate-900 dark:text-white mb-2">
+                  Remover apenas do catálogo ativo (preserva histórico antigo):
+                </h4>
+                <div className="space-y-2">
+                  {TRANSITION_REMOVE_PRODUCTS.map((item) => {
+                    const exists = products.some((p) => p.id === item.id);
+                    const checked = item.id === 'prod-manteiga' ? removeManteiga : removeMilhoPipoca;
+                    const setter = item.id === 'prod-manteiga' ? setRemoveManteiga : setRemoveMilhoPipoca;
+                    return (
+                      <label
+                        key={item.id}
+                        className={`flex items-center gap-2.5 p-2.5 rounded-xl border ${
+                          exists
+                            ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 cursor-pointer'
+                            : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 opacity-60'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={exists && checked}
+                          disabled={!exists || isApplyingTransition}
+                          onChange={(e) => setter(e.target.checked)}
+                          className="rounded border-slate-300"
+                        />
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                          {item.name} {!exists && '(já removido)'}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowTransitionModal(false)}
+                disabled={isApplyingTransition}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={handleApplyTransition20261226}
+                disabled={isApplyingTransition}
+                className="px-5 py-2.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              >
+                {isApplyingTransition ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <span>Gravando no Firestore...</span>
+                  </>
+                ) : (
+                  <>
+                    <Award className="w-4 h-4" />
+                    <span>Confirmar e Gravar no Banco</span>
                   </>
                 )}
               </button>

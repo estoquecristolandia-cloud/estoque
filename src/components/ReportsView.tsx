@@ -104,7 +104,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       movements,
       meals,
       month: currentMonth,
-      managerName: userName || 'Marconi Castro (Gestor Operacional do Estoque)',
+      managerName: userName || 'Carlos Domingos (Gestor Operacional do Estoque)',
       pastorName: 'Pr. Humberto (Coordenação Geral & Pastoral)',
     });
   };
@@ -328,7 +328,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     msg += isDml
       ? `Programar a compra/reabastecimento prioritário dos itens de Higiene e Limpeza para as próximas 48 horas para assegurar as rotinas da unidade.\n\n`
       : `Programar a compra/reabastecimento prioritário de Feijão Carioca para as próximas 48 horas para assegurar as refeições da unidade.\n\n`;
-    msg += `👤 *Gestor Responsável:* Marconi Castro\n`;
+    msg += `👤 *Gestor Responsável:* Carlos Domingos\n`;
     msg += `📍 *Unidade:* Cristolândia LEM/BA (${isDml ? 'DML' : 'Alimentos'})\n`;
     msg += `📅 *Emitido em:* ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', {
       hour: '2-digit',
@@ -1421,7 +1421,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           products={products}
           recentDonations={movements.filter((m) => m.type === 'entrada' && (m.category === 'doacao' || m.entryType === 'Doação'))}
           onClose={() => setIsDonationReceiptModalOpen(false)}
-          managerName={userName || 'Marconi Castro (Almoxarifado Cristolândia)'}
+          managerName={userName || 'Carlos Domingos (Almoxarifado Cristolândia)'}
         />
       )}
     </div>

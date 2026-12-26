@@ -31,7 +31,6 @@ const ALL_SECTORS: Sector[] = [
   'Casa Missionária Feminina',
   'Administração',
   'Casa da Coordenação (Huberto & Débora)',
-  'Casa Lana & Joabe (Cesta Básica)',
   'Casa Marcos & Fabíola (Cesta Básica)',
   'Casa Tainã (Cesta Básica)',
   'Casa Pr. Jeferson & Esposa (Cesta Básica)',

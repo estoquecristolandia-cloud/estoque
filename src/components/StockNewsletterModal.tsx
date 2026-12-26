@@ -46,7 +46,7 @@ export const StockNewsletterModal: React.FC<StockNewsletterModalProps> = ({
   products,
   movements = [],
   inventoryAudits = [],
-  userName = 'Marconi Castro (Gestor do Estoque)',
+  userName = 'Carlos Domingos (Gestor do Estoque)',
 }) => {
   // Table Mode: both, purchases_only, stock_only
   const [tableMode, setTableMode] = useState<'both' | 'purchases_only' | 'stock_only'>('both');

@@ -267,7 +267,7 @@ export const DEFAULT_DML_KIT: DailyKit = {
   id: 'kit-higiene-semanal',
   name: 'Kit Higiene Pessoal do Acolhido (Semanal)',
   sector: 'Kit Pessoal Acolhidos',
-  defaultDeliverer: 'Marconi Castro (Gestor do Estoque)',
+  defaultDeliverer: 'Carlos Domingos (Gestor do Estoque)',
   defaultRetriever: 'Responsável pelo Alojamento',
   items: [
     { productId: 'dml-sabonete', productName: 'Sabonete em Barra 90g', quantity: 1, unit: 'unidade' },

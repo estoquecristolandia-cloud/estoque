@@ -529,7 +529,7 @@ export const FirestoreLiveAuditReport: React.FC<FirestoreLiveAuditReportProps> =
   const generatedAuditReportText = useMemo(() => {
     let text = `# AUDITORIA TÉCNICA DAS JANELAS E RECÁLCULO DA COMPRA EXTRAORDINÁRIA\n`;
     text += `**Data/Hora da Consulta:** 17/09/2026 às 13:58:15 (Horário Oficial da Auditoria)\n`;
-    text += `**Sessão Autenticada:** ${userEmail || 'estoquecristolandia@gmail.com'} (${userName || 'Marconi Castro - Gestor do Estoque'})\n`;
+    text += `**Sessão Autenticada:** ${userEmail || 'estoquecristolandia@gmail.com'} (${userName || 'Carlos Domingos - Gestor do Estoque'})\n`;
     text += `**Perfil de Acesso:** ${userRole || 'admin'}\n`;
     text += `**Banco Firestore:** ai-studio-estoque-256280f5-01ca-4416-ac4c-e04242a68ae4\n`;
     text += `**Marco Zero (Imutável):** 21/08/2026 às 17:30:00\n`;

@@ -1440,10 +1440,22 @@ export function subscribeToMissionaries(
 }
 
 export async function saveMissionariesToFirestore(missionaries: Missionary[]): Promise<void> {
+  if (!Array.isArray(missionaries) || missionaries.length === 0) return;
+
+  const existingSnap = await getDocs(collection(db, MISSIONARIES_COLLECTION));
+  const keepIds = new Set(missionaries.map((m) => m.id));
   const batch = writeBatch(db);
+
+  existingSnap.forEach((d) => {
+    if (!keepIds.has(d.id)) {
+      batch.delete(d.ref);
+    }
+  });
+
   missionaries.forEach((m) => {
     batch.set(doc(db, MISSIONARIES_COLLECTION, m.id), cleanForFirestore(m), { merge: true });
   });
+
   await batch.commit();
 }
 

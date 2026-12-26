@@ -1098,7 +1098,7 @@ export const MovementsHistory: React.FC<MovementsHistoryProps> = ({
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: Marconi Castro"
+                      placeholder="Ex: Carlos Domingos"
                       value={editFormData.receivedBy || ''}
                       onChange={(e) => setEditFormData({ ...editFormData, receivedBy: e.target.value })}
                       className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
@@ -1153,7 +1153,7 @@ export const MovementsHistory: React.FC<MovementsHistoryProps> = ({
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: Marconi Castro"
+                      placeholder="Ex: Carlos Domingos"
                       value={editFormData.deliveredBy || ''}
                       onChange={(e) => setEditFormData({ ...editFormData, deliveredBy: e.target.value })}
                       className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"

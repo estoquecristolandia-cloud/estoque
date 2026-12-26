@@ -69,7 +69,7 @@ export const MealManager: React.FC<MealManagerProps> = ({
   meals,
   missionaries,
   userRole = "admin",
-  currentUserDisplayName = "Marconi Castro (Gestor do Estoque)",
+  currentUserDisplayName = "Carlos Domingos (Gestor do Estoque)",
   currentUserEmail = "",
   onSaveMealRecord,
   onDeleteMealRecord,
@@ -679,7 +679,7 @@ export const MealManager: React.FC<MealManagerProps> = ({
 
   const emailBody = useMemo(() => {
     let body = `A/C: Pastor Humberto, Missª. Débora (Coordenação) e Chefe Marcus Vinicius\n`;
-    body += `Cc: Marconi Castro (Almoxarifado / Refeitório)\n`;
+    body += `Cc: Carlos Domingos (Almoxarifado / Refeitório)\n`;
     body += `Data da Emissão: ${todayStr}\n`;
     body += `Competência Oficial: ${currentMonthName}\n`;
     body += `Painel Online: https://estoquecristolandia.netlify.app\n\n`;
@@ -712,7 +712,7 @@ export const MealManager: React.FC<MealManagerProps> = ({
 
     body += `Permanecemos à inteira disposição para qualquer alinhamento operacional.\n\n`;
     body += `Fraternalmente em Cristo,\n\n`;
-    body += `Marconi Castro\n`;
+    body += `Carlos Domingos\n`;
     body += `Almoxarifado e Refeitório • Centro de Formação e Assistência Social Cristolândia LEM/BA\n`;
     body += `Junta de Missões Nacionais — Convenção Batista Brasileira (CBB)\n`;
     body += `E-mail: estoquecristolandia@gmail.com`;
@@ -846,7 +846,7 @@ export const MealManager: React.FC<MealManagerProps> = ({
         <!-- Assinatura Institucional -->
         <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
           <div>Fraternalmente em Cristo,</div>
-          <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Marconi Castro</div>
+          <div style="font-weight: 800; color: #0f172a; margin-top: 4px;">Carlos Domingos</div>
           <div>Almoxarifado e Refeitório &bull; Centro de Formação e Assistência Social Cristolândia LEM/BA</div>
           <div style="font-size: 11px; color: #94a3b8;">Junta de Missões Nacionais — Convenção Batista Brasileira (CBB)</div>
         </div>
@@ -1651,7 +1651,7 @@ export const MealManager: React.FC<MealManagerProps> = ({
                     type="text"
                     value={responsible}
                     onChange={(e) => setResponsible(e.target.value)}
-                    placeholder="Ex: Marconi Castro"
+                    placeholder="Ex: Carlos Domingos"
                     className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     required
                   />

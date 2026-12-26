@@ -14,7 +14,7 @@ export const DonationReceiptModal: React.FC<DonationReceiptModalProps> = ({
   products,
   recentDonations = [],
   onClose,
-  managerName = 'Marconi Castro (Almoxarifado Cristolândia)',
+  managerName = 'Carlos Domingos (Almoxarifado Cristolândia)',
 }) => {
   const [donorName, setDonorName] = useState('');
   const [donorDocument, setDonorDocument] = useState('Igreja Batista / Parceiro Mantenedor');

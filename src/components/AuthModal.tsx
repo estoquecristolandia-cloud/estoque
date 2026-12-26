@@ -295,7 +295,7 @@ export const AuthModal = ({ isOpen, onClose, currentUser }: AuthModalProps) => {
                 {/* Fixed Master Admin */}
                 <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-black text-emerald-800 dark:text-emerald-300">Marconi Castro (Administrador Geral)</p>
+                    <p className="text-xs font-black text-emerald-800 dark:text-emerald-300">Carlos Domingos (Administrador Geral)</p>
                     <p className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 truncate">{MASTER_ADMIN_EMAIL}</p>
                   </div>
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0">

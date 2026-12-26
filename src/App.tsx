@@ -228,7 +228,7 @@ export default function App() {
           Number(entry.quantity) || 1,
           (entry.category === 'doacao' ? 'Doação' : 'Compra'),
           entry.supplier || 'Nota Fiscal / Cupom',
-          currentUser?.displayName || 'Marconi Castro (Gestor do Estoque)',
+          currentUser?.displayName || 'Carlos Domingos (Gestor do Estoque)',
           entry.date || getTodayDateString(),
           getNowTimeString(),
           entry.notes || `Importado via Nota Fiscal (${entry.quantity} ${entry.unit || prod.unit})`
@@ -566,7 +566,7 @@ export default function App() {
               meals={meals}
               missionaries={missionaries}
               userRole={currentUser.role}
-              currentUserDisplayName={currentUser.displayName || 'Marconi Castro (Gestor do Estoque)'}
+              currentUserDisplayName={currentUser.displayName || 'Carlos Domingos (Gestor do Estoque)'}
               currentUserEmail={currentUser.email}
               onSaveMealRecord={handleSaveMealRecord}
               onDeleteMealRecord={handleDeleteMealRecord}
@@ -584,7 +584,7 @@ export default function App() {
                     missionaries={missionaries}
                     inventoryAudits={inventoryAudits}
                     userRole={currentUser.role}
-                    userName={currentUser.displayName || 'Marconi Castro (Gestor do Estoque)'}
+                    userName={currentUser.displayName || 'Carlos Domingos (Gestor do Estoque)'}
                     userEmail={currentUser.email}
                     activeDepartment={activeDepartment}
                   />
@@ -709,7 +709,7 @@ export default function App() {
               products={departmentProducts}
               department={activeDepartment}
               userRole={currentUser.role}
-              currentUserName={currentUser.displayName || 'Marconi Castro'}
+              currentUserName={currentUser.displayName || 'Carlos Domingos'}
               currentUserEmail={currentUser.email}
               currentUserUid={currentUser.uid}
               inventoryAudits={inventoryAudits}
@@ -731,7 +731,7 @@ export default function App() {
           products={departmentProducts}
           department={activeDepartment}
           userRole={currentUser.role}
-          currentUserName={currentUser.displayName || 'Marconi Castro'}
+          currentUserName={currentUser.displayName || 'Carlos Domingos'}
           currentUserEmail={currentUser.email}
           currentUserUid={currentUser.uid}
           onClose={() => setIsReconciliationPreviewOpen(false)}

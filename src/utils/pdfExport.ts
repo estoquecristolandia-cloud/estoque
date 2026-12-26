@@ -395,7 +395,7 @@ export function generatePurchaseForecastPDF(
   movements: StockMovement[],
   periodDays: 8 | 14 | 21 | 30 = 8,
   inventoryAudits: any[] = [],
-  responsibleName = 'Marconi Castro (Gestor do Estoque)',
+  responsibleName = 'Carlos Domingos (Gestor do Estoque)',
   options?: {
     category?: string;
     statusFilter?: 'all' | 'critical_only' | 'warning_only' | 'normal_only' | 'buy_only';
@@ -821,7 +821,7 @@ export function generatePurchaseForecastPDF(
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
   doc.text('Pr. Humberto — Coordenação Geral & Pastoral', margin + 35, y + 10.5);
-  doc.text('Marconi Castro — Almoxarifado & Gestão de Estoque', margin + 165, y + 10.5);
+  doc.text('Carlos Domingos — Almoxarifado & Gestão de Estoque', margin + 165, y + 10.5);
 
   doc.setFontSize(6);
   doc.setFont('helvetica', 'normal');
@@ -1194,7 +1194,7 @@ export function generateExecutiveJmnPDF(params: {
     movements,
     meals,
     month,
-    managerName = 'Marconi Castro (Gestor Operacional do Estoque)',
+    managerName = 'Carlos Domingos (Gestor Operacional do Estoque)',
     pastorName = 'Pr. Humberto (Coordenação Geral & Pastoral)',
   } = params;
 
@@ -1626,7 +1626,7 @@ export function generateExecutiveJmnPDF(params: {
   // Nomes e cargos limpos
   const cleanManagerName =
     !managerName || managerName.toLowerCase().includes('estoque')
-      ? 'Marconi Castro'
+      ? 'Carlos Domingos'
       : managerName.replace(/\(.*?\)/g, '').trim();
 
   const cleanPastorName =
@@ -1700,7 +1700,7 @@ export function generateDonationReceiptPDF(params: {
     donorDocument = 'Igreja / Mantenedor Parceiro',
     items,
     dateStr,
-    receiverName = 'Marconi Castro (Almoxarifado Cristolândia)',
+    receiverName = 'Carlos Domingos (Almoxarifado Cristolândia)',
   } = params;
 
   const doc = new jsPDF();

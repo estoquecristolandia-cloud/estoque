@@ -202,7 +202,7 @@ export const HeroAlertBanner: React.FC<HeroAlertBannerProps> = ({
     msg += isDml
       ? `Programar a compra/reposição de materiais de limpeza e kits de higiene para manter a conservação dos dormitórios, banheiros e acolhidos.\n\n`
       : `Programar a compra/reabastecimento prioritário para assegurar as refeições da unidade sem interrupções.\n\n`;
-    msg += `👤 *Gestor Responsável:* Marconi Castro\n`;
+    msg += `👤 *Gestor Responsável:* Carlos Domingos\n`;
     msg += `📍 *Unidade:* Cristolândia LEM/BA\n`;
     msg += `📅 *Emitido em:* ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', {
       hour: '2-digit',

@@ -554,7 +554,7 @@ export function exportAiAssistantReportPDF(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
   doc.setTextColor(30, 41, 59); // slate-800
-  doc.text('Marconi Castro', marginX + 42.5, y + 4.5, { align: 'center' });
+  doc.text('Carlos Domingos', marginX + 42.5, y + 4.5, { align: 'center' });
   doc.text('Coordenação / Direção Cristolândia', marginX + 137.5, y + 4.5, { align: 'center' });
 
   doc.setFont('helvetica', 'normal');

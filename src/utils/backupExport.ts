@@ -38,7 +38,7 @@ export function exportFullSystemJSON(data: {
     system: 'SIG-Cristolândia (Sistema Integrado de Gestão)',
     unit: 'Centro de Formação LEM/BA - Junta de Missões Nacionais',
     exportedAt: now.toISOString(),
-    exportedBy: data.userName ? `${data.userName} (${data.userEmail || ''})` : (data.userEmail || 'Marconi Castro'),
+    exportedBy: data.userName ? `${data.userName} (${data.userEmail || ''})` : (data.userEmail || 'Carlos Domingos'),
     stats: {
       totalProducts: data.products.length,
       totalMovements: data.movements.length,

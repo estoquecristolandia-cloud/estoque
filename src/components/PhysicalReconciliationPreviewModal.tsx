@@ -86,7 +86,7 @@ export const PhysicalReconciliationPreviewModal: React.FC<PhysicalReconciliation
   userRole = 'admin',
   currentUserEmail = '',
   currentUserUid = '',
-  currentUserName = 'Marconi Castro (Gestor do Estoque)',
+  currentUserName = 'Carlos Domingos (Gestor do Estoque)',
   onNotify,
 }) => {
   const isAdmin = userRole === 'admin' || (currentUserEmail || '').toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
@@ -219,7 +219,7 @@ export const PhysicalReconciliationPreviewModal: React.FC<PhysicalReconciliation
           item.product.id,
           item.physicalStock,
           adjustmentReason,
-          currentUserName || 'Marconi Castro (Gestor do Estoque)',
+          currentUserName || 'Carlos Domingos (Gestor do Estoque)',
           today,
           nowTime,
           currentUserUid,
@@ -240,7 +240,7 @@ export const PhysicalReconciliationPreviewModal: React.FC<PhysicalReconciliation
         id: isDml ? 'marco-zero-dml-20260921' : undefined,
         date: today,
         time: nowTime,
-        responsible: currentUserName || currentUserEmail || 'Marconi Castro',
+        responsible: currentUserName || currentUserEmail || 'Carlos Domingos',
         totalProducts,
         checkedCount: totalProducts,
         divergentCount: needsAdjustmentItems.length,

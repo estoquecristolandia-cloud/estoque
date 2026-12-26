@@ -79,7 +79,7 @@ export const WhatsAppAlertModal: React.FC<WhatsAppAlertModalProps> = ({
 
     msg += `💡 *Recomendação Operacional:*\n`;
     msg += `Programar o reabastecimento prioritário de Feijão Carioca para as próximas 48h para assegurar as refeições dos acolhidos.\n\n`;
-    msg += `👤 *Gestor Responsável:* Marconi Castro\n`;
+    msg += `👤 *Gestor Responsável:* Carlos Domingos\n`;
     msg += `📍 *Unidade:* Cristolândia LEM/BA\n`;
     msg += `📅 *Emitido em:* ${dateFormatted} às ${timeFormatted}`;
     return msg;
@@ -117,7 +117,7 @@ export const WhatsAppAlertModal: React.FC<WhatsAppAlertModalProps> = ({
     }
 
     msg += `🛡️ *Controle & Auditoria:* Sistema SIG-Cristolândia sincronizado e auditado.\n`;
-    msg += `👤 *Gestor do Estoque:* Marconi Castro\n`;
+    msg += `👤 *Gestor do Estoque:* Carlos Domingos\n`;
     msg += `📅 *Período:* Semana de ${dateFormatted}\n`;
     msg += `🙌 *"Até aqui nos ajudou o Senhor."*`;
     return msg;

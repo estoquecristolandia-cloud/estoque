@@ -33,7 +33,7 @@ export const EntryModal: React.FC<EntryModalProps> = ({
   const [quantity, setQuantity] = useState<string>('');
   const [entryType, setEntryType] = useState<EntryType>('Compra');
   const [supplierOrDonor, setSupplierOrDonor] = useState<string>('');
-  const [receivedBy, setReceivedBy] = useState<string>('Marconi Castro (Gestor do Estoque)');
+  const [receivedBy, setReceivedBy] = useState<string>('Carlos Domingos (Gestor do Estoque)');
   const [date, setDate] = useState<string>(initialDate || getTodayDateString());
   const [time, setTime] = useState<string>(getNowTimeString());
   const [notes, setNotes] = useState<string>('');
@@ -232,7 +232,7 @@ export const EntryModal: React.FC<EntryModalProps> = ({
               </label>
               <input
                 type="text"
-                placeholder="Ex: Marconi Castro"
+                placeholder="Ex: Carlos Domingos"
                 value={receivedBy}
                 onChange={(e) => setReceivedBy(e.target.value)}
                 disabled={isSubmitting}

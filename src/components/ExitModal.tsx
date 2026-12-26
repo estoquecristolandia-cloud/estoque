@@ -50,7 +50,6 @@ const SECTORS: Sector[] = [
   'Casa Missionária Feminina',
   'Administração',
   'Casa da Coordenação (Huberto & Débora)',
-  'Casa Lana & Joabe (Cesta Básica)',
   'Casa Marcos & Fabíola (Cesta Básica)',
   'Casa Tainã (Cesta Básica)',
   'Casa Pr. Jeferson & Esposa (Cesta Básica)',
@@ -86,7 +85,7 @@ export const ExitModal: React.FC<ExitModalProps> = ({
   const [sector, setSector] = useState<Sector>('Cozinha');
   const [kitchenShift, setKitchenShift] = useState<KitchenShift>('Almoço');
   const [retrievedBy, setRetrievedBy] = useState<string>('');
-  const [deliveredBy, setDeliveredBy] = useState<string>('Marconi Castro (Gestor do Estoque)');
+  const [deliveredBy, setDeliveredBy] = useState<string>('Carlos Domingos (Gestor do Estoque)');
   const [date, setDate] = useState<string>(initialDate || getTodayDateString());
   const [time, setTime] = useState<string>(getNowTimeString());
   const [notes, setNotes] = useState<string>('');
@@ -499,7 +498,7 @@ export const ExitModal: React.FC<ExitModalProps> = ({
               </label>
               <input
                 type="text"
-                placeholder="Ex: Marconi Castro"
+                placeholder="Ex: Carlos Domingos"
                 value={deliveredBy}
                 onChange={(e) => setDeliveredBy(e.target.value)}
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500"

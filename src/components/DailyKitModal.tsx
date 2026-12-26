@@ -75,7 +75,7 @@ export const DailyKitModal: React.FC<DailyKitModalProps> = ({
   const [retrievedBy, setRetrievedBy] = useState<string>(
     kit.defaultRetriever || (isDml ? 'Equipe DML / Higiene' : 'Equipe 1 (Equipe Cozinha)')
   );
-  const [deliveredBy, setDeliveredBy] = useState<string>(kit.defaultDeliverer || 'Marconi Castro (Gestor do Estoque)');
+  const [deliveredBy, setDeliveredBy] = useState<string>(kit.defaultDeliverer || 'Carlos Domingos (Gestor do Estoque)');
   const [selectedShift, setSelectedShift] = useState<string>(isDml ? 'Manhã (Distribuição)' : 'Almoço');
   const [date, setDate] = useState<string>(getTodayDateString());
   const [time, setTime] = useState<string>(getNowTimeString());
