@@ -182,7 +182,8 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
         missionaries,
         inventoryAudits,
         inventorySessions,
-        currentUser
+        currentUser,
+        activeDepartment
       );
       setCurrentResponse(response);
       setShowCalculationBase(true);
@@ -478,8 +479,8 @@ Relatório gerado em: ${new Date(currentResponse.timestamp).toLocaleString('pt-B
               <Sparkles className={`w-3.5 h-3.5 ${isDml ? 'text-cyan-600 dark:text-cyan-400' : 'text-emerald-600 dark:text-emerald-400'}`} />
               <span>
                 {isDml
-                  ? 'Gemini 3.8 Flash • DML & Limpeza • Entrada por Voz'
-                  : 'Gemini 3.8 Flash • Somente Leitura • Entrada por Voz'}
+                  ? 'Gemini 4 Hydrogen • DML & Limpeza • Entrada por Voz'
+                  : 'Gemini 4 Hydrogen • Somente Leitura • Entrada por Voz'}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">

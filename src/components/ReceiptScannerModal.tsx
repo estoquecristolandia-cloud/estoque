@@ -93,6 +93,11 @@ export const ReceiptScannerModal: React.FC<ReceiptScannerModalProps> = ({
         body: JSON.stringify({
           imageBase64,
           mimeType: imageMime,
+          catalogProducts: products.map((p) => ({
+            id: p.id,
+            name: p.name,
+            unit: p.unit,
+          })),
         }),
       });
 
@@ -104,20 +109,27 @@ export const ReceiptScannerModal: React.FC<ReceiptScannerModalProps> = ({
       const resJson = await response.json();
       const rawData = resJson.data;
 
-      // Smart Matching com catálogo existente
+      // Smart Matching com catálogo existente (priorizando match sugerido pelo Gemini 4 Hydrogen se válido)
       const enhancedItems: ExtractedItem[] = (rawData.items || []).map((item: any) => {
+        const serverMatched =
+          typeof item.matchedProductId === 'string' && item.matchedProductId
+            ? products.find((p) => p.id === item.matchedProductId)
+            : undefined;
+
         const itemNameLower = (item.name || '').toLowerCase();
-        const matched = products.find((p) => {
-          const pNameLower = p.name.toLowerCase();
-          return itemNameLower.includes(pNameLower) || pNameLower.includes(itemNameLower);
-        });
+        const localMatched =
+          serverMatched ||
+          products.find((p) => {
+            const pNameLower = p.name.toLowerCase();
+            return itemNameLower.includes(pNameLower) || pNameLower.includes(itemNameLower);
+          });
 
         return {
           name: item.name || 'Item sem nome',
           quantity: Number(item.quantity) || 1,
-          unit: item.unit || matched?.unit || 'un',
+          unit: item.unit || localMatched?.unit || 'un',
           estimatedUnitPrice: Number(item.estimatedUnitPrice) || 0,
-          matchedProductId: matched?.id || '',
+          matchedProductId: localMatched?.id || '',
           selected: true,
         };
       });
@@ -185,7 +197,7 @@ export const ReceiptScannerModal: React.FC<ReceiptScannerModalProps> = ({
               Entrada Inteligente por Foto de Nota / Recibo
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Carregue ou fotografe o cupom fiscal ou termo de doação para preenchimento automático via IA
+              Leitura multimodal com Gemini 4 Hydrogen — fotografe o cupom fiscal ou termo de doação para extração automática
             </p>
           </div>
         </div>
@@ -295,6 +307,11 @@ export const ReceiptScannerModal: React.FC<ReceiptScannerModalProps> = ({
                   </span>
                 </div>
               </div>
+              {parsedData.confidenceNotes && (
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
+                  {parsedData.confidenceNotes}
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">

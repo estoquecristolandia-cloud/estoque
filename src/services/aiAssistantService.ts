@@ -1,4 +1,4 @@
-import { AiAssistantResponse, AiQueryAuditLog, Product, StockMovement, DailyMealRecord, DailyKit, Missionary, InventoryAudit, InventorySessionSummary } from '../types';
+import { AiAssistantResponse, AiQueryAuditLog, Product, StockMovement, DailyMealRecord, DailyKit, Missionary, InventoryAudit, InventorySessionSummary, Department } from '../types';
 import { executeDeterministicStockQuery } from './aiStockEngine';
 import { auth } from '../firebase';
 
@@ -37,7 +37,8 @@ export async function askGeminiAiAssistant(
   missionaries: Missionary[],
   inventoryAudits: InventoryAudit[] = [],
   inventorySessions: InventorySessionSummary[] = [],
-  currentUser?: { displayName?: string; email?: string; role?: string } | null
+  currentUser?: { displayName?: string; email?: string; role?: string } | null,
+  activeDepartment: Department = 'alimentacao'
 ): Promise<AiAssistantResponse> {
   // 1. Executar cálculo determinístico preliminar local
   const deterministicResult = executeDeterministicStockQuery(
@@ -52,6 +53,8 @@ export async function askGeminiAiAssistant(
   );
 
   // 2. Chamar o backend seguro com autoridade no servidor
+  let serverErrorNote: string | null = null;
+
   try {
     // Obter Firebase ID Token da sessão atual
     let idToken: string | null = null;
@@ -82,10 +85,12 @@ export async function askGeminiAiAssistant(
           role: currentUser?.role || 'viewer',
         },
         inventorySnapshot: {
+          activeDepartment,
           totalProducts: products.length,
           products: products.map((p) => ({
             id: p.id,
             name: p.name,
+            department: p.department,
             currentStock: p.currentStock,
             minStock: p.minStock,
             unit: p.unit,
@@ -142,7 +147,7 @@ export async function askGeminiAiAssistant(
     if (response.status === 409) {
       const errData = await response.json().catch(() => ({}));
       const errorMsg = errData.error || 'O estoque exibido na sua tela difere do banco de dados oficial do Firestore.';
-      
+
       saveAiAuditLog({
         userEmail: currentUser?.email,
         userName: currentUser?.displayName,
@@ -180,7 +185,6 @@ export async function askGeminiAiAssistant(
     if (response.ok) {
       const data = await response.json();
       if (data && data.summary) {
-        // Salvar log auditável
         saveAiAuditLog({
           userEmail: currentUser?.email,
           userName: currentUser?.displayName,
@@ -195,13 +199,48 @@ export async function askGeminiAiAssistant(
           summary: data.summary,
           detailedAnalysis: data.detailedAnalysis || deterministicResult.detailedAnalysis,
           insights: data.insights && data.insights.length > 0 ? data.insights : deterministicResult.insights,
-          suggestedFollowUps: data.suggestedFollowUps && data.suggestedFollowUps.length > 0 ? data.suggestedFollowUps : deterministicResult.suggestedFollowUps,
+          suggestedFollowUps:
+            data.suggestedFollowUps && data.suggestedFollowUps.length > 0
+              ? data.suggestedFollowUps
+              : deterministicResult.suggestedFollowUps,
           confidence: data.confidence || deterministicResult.confidence,
           confidenceReason: data.confidenceReason || deterministicResult.confidenceReason,
           contextValidated: true,
           fallbackMode: false,
         };
       }
+    } else {
+      const errData = await response.json().catch(() => ({}));
+      if (errData?.authoritativeFallback?.summary) {
+        const fb = errData.authoritativeFallback;
+        const reasonWithGeminiNote = errData.error
+          ? `${fb.confidenceReason || deterministicResult.confidenceReason} (Nota Gemini: ${errData.error})`
+          : fb.confidenceReason || deterministicResult.confidenceReason;
+
+        saveAiAuditLog({
+          userEmail: currentUser?.email,
+          userName: currentUser?.displayName,
+          query: prompt,
+          intent: deterministicResult.intent,
+          summary: fb.summary,
+          movementsCount: deterministicResult.calculationBase.movementsCount,
+        });
+
+        return {
+          ...deterministicResult,
+          summary: fb.summary,
+          detailedAnalysis: fb.detailedAnalysis || deterministicResult.detailedAnalysis,
+          insights: fb.insights?.length > 0 ? fb.insights : deterministicResult.insights,
+          suggestedFollowUps:
+            fb.suggestedFollowUps?.length > 0 ? fb.suggestedFollowUps : deterministicResult.suggestedFollowUps,
+          confidence: fb.confidence || deterministicResult.confidence,
+          confidenceReason: reasonWithGeminiNote,
+          contextValidated: true,
+          fallbackMode: true,
+          errorDetails: errData.error,
+        };
+      }
+      serverErrorNote = errData?.error || `HTTP ${response.status}`;
     }
   } catch (err) {
     console.info('Assistente: servidor inacessível, avaliando contingência local segura:', err);
@@ -238,6 +277,9 @@ export async function askGeminiAiAssistant(
   return {
     ...deterministicResult,
     summary: deterministicResult.summary,
+    confidenceReason: serverErrorNote
+      ? `${deterministicResult.confidenceReason} (${serverErrorNote})`
+      : deterministicResult.confidenceReason,
     fallbackMode: false,
     contextValidated: true,
   };
