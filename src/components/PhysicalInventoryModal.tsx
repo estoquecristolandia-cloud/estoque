@@ -76,7 +76,7 @@ const TRANSITION_COUNTS_20261226: Array<{
   { id: 'prod-macarrao', name: 'Macarrão Espaguete', unit: 'pacote', qty: 119 },
   { id: 'prod-oleo', name: 'Óleo de Soja (900ml)', unit: 'litro', qty: 17, note: '17 garrafas de 900ml' },
   { id: 'prod-sal', name: 'Sal Refinado', unit: 'kg', qty: 22 },
-  { id: 'prod-suco', name: 'Suco em Pó (250g)', unit: 'pacote', qty: 64 },
+  { id: 'prod-suco', name: 'Suco em Pó (250g)', unit: 'pacote', qty: 40 },
 ];
 
 const TRANSITION_NEW_EGGS = {

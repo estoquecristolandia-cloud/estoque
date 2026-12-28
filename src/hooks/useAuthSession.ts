@@ -26,7 +26,7 @@ export function useAuthSession() {
           const adminProfile: AppUserProfile = {
             uid: user.uid,
             email: 'estoquecristolandia@gmail.com',
-            displayName: user.displayName || 'Carlos Domingos (Administrador)',
+            displayName: 'Carlos Domingos (Administrador)',
             role: 'admin',
             createdAt: new Date().toISOString(),
           };

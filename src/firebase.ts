@@ -77,7 +77,11 @@ export async function getUserProfile(uid: string): Promise<AppUserProfile | null
     if (snap.exists()) {
       const data = snap.data() as AppUserProfile;
       const computedRole = resolveUserRole(data.email);
-      return { ...data, role: computedRole };
+      return {
+        ...data,
+        role: computedRole,
+        displayName: computedRole === 'admin' ? 'Carlos Domingos (Administrador)' : data.displayName,
+      };
     }
     return null;
   } catch (err) {
@@ -91,7 +95,9 @@ export async function createUserProfile(user: FirebaseUser, _requestedRole?: Use
   const profile: AppUserProfile = {
     uid: user.uid,
     email: user.email || 'Acesso Sem E-mail',
-    displayName: customName || user.displayName || user.email?.split('@')[0] || 'Usuário Cristolândia',
+    displayName:
+      customName ||
+      (role === 'admin' ? 'Carlos Domingos (Administrador)' : user.displayName || user.email?.split('@')[0] || 'Usuário Cristolândia'),
     role,
     createdAt: new Date().toISOString(),
   };
@@ -110,7 +116,11 @@ export async function loginWithGoogle(): Promise<AppUserProfile> {
     profile = await createUserProfile(result.user);
   }
   const effectiveRole = resolveUserRole(result.user.email);
-  return { ...profile, role: effectiveRole };
+  return {
+    ...profile,
+    role: effectiveRole,
+    displayName: effectiveRole === 'admin' ? 'Carlos Domingos (Administrador)' : profile.displayName,
+  };
 }
 
 export async function loginWithCredentials(usernameOrEmail: string, password: string): Promise<AppUserProfile> {
@@ -122,7 +132,11 @@ export async function loginWithCredentials(usernameOrEmail: string, password: st
     profile = await createUserProfile(result.user);
   }
   const effectiveRole = resolveUserRole(result.user.email);
-  return { ...profile, role: effectiveRole };
+  return {
+    ...profile,
+    role: effectiveRole,
+    displayName: effectiveRole === 'admin' ? 'Carlos Domingos (Administrador)' : profile.displayName,
+  };
 }
 
 export async function registerWithCredentials(username: string, password: string, displayName?: string): Promise<AppUserProfile> {
